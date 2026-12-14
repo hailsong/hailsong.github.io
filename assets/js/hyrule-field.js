@@ -580,7 +580,8 @@ window.__rideScreen = (pts) => rideAlongScreenPath(pts);
 // drag easter egg: the rider follows the path you draw across the field
 const _ray = new THREE.Raycaster(), _ndc = new THREE.Vector2();
 function screenToGround(px, py) {
-  _ndc.set((px / window.innerWidth) * 2 - 1, -(py / window.innerHeight) * 2 + 1);
+  const rect = canvas.getBoundingClientRect();
+  _ndc.set(((px - rect.left) / rect.width) * 2 - 1, -((py - rect.top) / rect.height) * 2 + 1);
   _ray.setFromCamera(_ndc, camera);
   const o = _ray.ray.origin, d = _ray.ray.direction;
   const gy = groundH(o.x, o.z);
@@ -678,7 +679,8 @@ window.addEventListener('scroll', readScroll, { passive: true });
 window.addEventListener('pointermove', e => { state.px = (e.clientX / window.innerWidth) * 2 - 1; }, { passive: true });
 
 function resize() {
-  const w = window.innerWidth, h = window.innerHeight;
+  // size the drawing buffer to the canvas's CSS box so projection matches what's on screen
+  const w = canvas.clientWidth || window.innerWidth, h = canvas.clientHeight || window.innerHeight;
   renderer.setSize(w, h, false);
   camera.aspect = w / h;
   camera.fov = camera.aspect < 0.8 ? 62 : 48;
@@ -699,17 +701,21 @@ const NO_FIELD = 'a, button, video, input, textarea, select, summary, details, l
 const TEXTY = 'h1, h2, h3, p, li';
 const ink = document.createElement('canvas');
 ink.setAttribute('aria-hidden', 'true');
-ink.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:1';
+ink.style.cssText = 'position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:1';
+if (CSS.supports && CSS.supports('height', '100lvh')) ink.style.height = '100lvh';
 document.body.appendChild(ink);
 const inkCtx = ink.getContext('2d');
 let drag = null, suppressClick = false, inkFade = 0, inkPts = [];
-function sizeInk() { const r = Math.min(window.devicePixelRatio || 1, 2); ink.width = innerWidth * r; ink.height = innerHeight * r; inkCtx.setTransform(r, 0, 0, r, 0, 0); }
+let inkW = 0, inkH = 0;
+function sizeInk() { const r = Math.min(window.devicePixelRatio || 1, 2); inkW = ink.clientWidth || innerWidth; inkH = ink.clientHeight || innerHeight; ink.width = inkW * r; ink.height = inkH * r; inkCtx.setTransform(r, 0, 0, r, 0, 0); }
 sizeInk(); window.addEventListener('resize', sizeInk);
+if ('ResizeObserver' in window) { new ResizeObserver(() => { resize(); sizeInk(); }).observe(canvas); }
 function drawInk(alpha) {
-  inkCtx.clearRect(0, 0, innerWidth, innerHeight);
+  inkCtx.clearRect(0, 0, inkW, inkH);
+  const oy = ink.getBoundingClientRect().top, ox = ink.getBoundingClientRect().left;
   if (inkPts.length < 2 || alpha <= 0) return;
   inkCtx.lineCap = 'round'; inkCtx.lineJoin = 'round';
-  const path = () => { inkCtx.beginPath(); inkCtx.moveTo(inkPts[0][0], inkPts[0][1]); for (let i = 1; i < inkPts.length; i++) inkCtx.lineTo(inkPts[i][0], inkPts[i][1]); };
+  const path = () => { inkCtx.beginPath(); inkCtx.moveTo(inkPts[0][0] - ox, inkPts[0][1] - oy); for (let i = 1; i < inkPts.length; i++) inkCtx.lineTo(inkPts[i][0] - ox, inkPts[i][1] - oy); };
   inkCtx.setLineDash([]); inkCtx.strokeStyle = `rgba(255,255,255,${0.55 * alpha})`; inkCtx.lineWidth = 7; path(); inkCtx.stroke();
   inkCtx.setLineDash([1, 10]); inkCtx.strokeStyle = `rgba(184,140,42,${alpha})`; inkCtx.lineWidth = 4.5; path(); inkCtx.stroke();
 }
