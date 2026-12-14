@@ -225,3 +225,7 @@ main, .topbar, .menu { position: relative; z-index: 1; }
 
 /* let horizontal drags on the open field steer the rider; vertical swipes still scroll */
 .hero, .contact { touch-action: pan-y; }
+
+/* top bar and menu always above the sheet */
+.topbar { z-index: 50; }
+.menu { z-index: 51; }

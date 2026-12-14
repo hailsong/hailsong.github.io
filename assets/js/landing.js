@@ -19,7 +19,7 @@
   });
   // ride buttons work even if the 3D module loads late
   document.querySelectorAll('[data-ride]').forEach(function (b) {
-    b.addEventListener('click', function () { if (window.hailRide) { window.scrollTo({ top: 0, behavior: 'smooth' }); setTimeout(window.hailRide, 500); } });
+    b.addEventListener('click', function () { if (window.hailRide) window.hailRide(); });
   });
 
   // ---- topbar becomes solid once the sheet arrives
@@ -28,12 +28,11 @@
   function onScroll() {
     var r = sheet.getBoundingClientRect();
     topbar.classList.toggle('is-solid', r.top < 64 && r.bottom > 64);
-    var trail = document.querySelector('.trail');
-    if (trail) {
+    document.querySelectorAll('.trail').forEach(function (trail) {
       var t = trail.getBoundingClientRect();
       var p = (window.innerHeight * 0.7 - t.top) / t.height;
       trail.style.setProperty('--grow', Math.max(0, Math.min(1, p)).toFixed(3));
-    }
+    });
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
