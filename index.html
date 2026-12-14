@@ -1,490 +1,220 @@
 <!doctype html>
-<!--
-  Minimal Mistakes Jekyll Theme 4.23.0 by Michael Rose
-  Copyright 2013-2020 Michael Rose - mademistakes.com | @mmistakes
-  Free for personal and commercial use under the MIT license
-  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
--->
-<html lang="ko" class="no-js">
-  <head>
-    <meta charset="utf-8">
-
-<!-- begin _includes/seo.html --><title>👋 Home - Hail Song’s Blog</title>
-<meta name="description" content="Ph.D. Candidate at KAIST UVRlab, XR / Computer Vision / Computer Graphics Researcher">
-
-
-  <meta name="author" content="Hail Song">
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hail Song · 3D Human Avatars, Neural Rendering, XR</title>
+  <meta name="description" content="Hail Song is a Ph.D. student at KAIST UVR Lab working on 3D human avatars, neural rendering, and real-time XR systems.">
+  <meta name="theme-color" content="#1f4a37">
+  <meta property="og:title" content="Hail Song">
+  <meta property="og:description" content="3D human avatars, neural rendering, and real-time XR systems. Ph.D. student at KAIST UVR Lab.">
+  <meta property="og:url" content="https://hailsong.github.io/">
+  <link rel="canonical" href="https://hailsong.github.io/">
+  <link rel="icon" href="/assets/images/avatar.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,50;1,9..144,300..700,50&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/landing.css">
+  <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+  <script type="module" src="/assets/js/hyrule-field.js"></script>
   
+</head>
+<body>
+  <canvas id="field" aria-hidden="true"></canvas>
+  <a class="skip" href="#about">Skip to content</a>
 
+  <header class="topbar">
+    <a class="mark" href="/" aria-label="Hail Song, home">Hail Song</a>
+    <nav class="toplinks" aria-label="Primary">
+      <a href="#research">Research</a>
+      <a href="/publications/">Publications</a>
+      <a href="/Curriculum%20Vitae/">CV</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    </nav>
+  </header>
 
-<meta property="og:type" content="website">
-<meta property="og:locale" content="ko_KR">
-<meta property="og:site_name" content="Hail Song's Blog">
-<meta property="og:title" content="👋 Home">
-<meta property="og:url" content="https://hailsong.github.io/">
-
-
-  <meta property="og:description" content="Ph.D. Candidate at KAIST UVRlab, XR / Computer Vision / Computer Graphics Researcher">
-
-
-
-
-
-
-
-
-
-
-
-  
-
-  
-
-
-<link rel="canonical" href="https://hailsong.github.io/">
-
-
-
-
-<script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    
-      "@type": "Person",
-      "name": "Hail Song",
-      "url": "https://hailsong.github.io/"
-    
-  }
-</script>
-
-
-
-
-
-
-
-<!-- end _includes/seo.html -->
-
-
-
-  <link href="/feed.xml" type="application/atom+xml" rel="alternate" title="Hail Song's Blog Feed">
-
-
-<!-- https://t.co/dKP3o1e -->
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<script>
-  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
-</script>
-
-<!-- For all browsers -->
-<link rel="stylesheet" href="/assets/css/main.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5/css/all.min.css">
-
-<!--[if IE]>
-  <style>
-    /* old IE unsupported flexbox fixes */
-    .greedy-nav .site-title {
-      padding-right: 3em;
-    }
-    .greedy-nav button {
-      position: absolute;
-      top: 0;
-      right: 0;
-      height: 100%;
-    }
-  </style>
-<![endif]-->
-
-
-    <!-- start custom head snippets -->
-
-<!-- insert favicons. use https://realfavicongenerator.net/ -->
-
-<!-- end custom head snippets -->
-
-  </head>
-
-  <body class="layout--single">
-    <nav class="skip-links">
-  <h2 class="screen-reader-text">Skip links</h2>
-  <ul>
-    <li><a href="#site-nav" class="screen-reader-shortcut">Skip to primary navigation</a></li>
-    <li><a href="#main" class="screen-reader-shortcut">Skip to content</a></li>
-    <li><a href="#footer" class="screen-reader-shortcut">Skip to footer</a></li>
-  </ul>
-</nav>
-
-    <!--[if lt IE 9]>
-<div class="notice--danger align-center" style="margin: 0;">You are using an <strong>outdated</strong> browser. Please <a href="https://browsehappy.com/">upgrade your browser</a> to improve your experience.</div>
-<![endif]-->
-
-    
-
-<div class="masthead">
-  <div class="masthead__inner-wrap">
-    <div class="masthead__menu">
-      <nav id="site-nav" class="greedy-nav">
-        
-        <a class="site-title" href="/">
-          Hail Song's Blog
-          <span class="site-subtitle">hail96@kaist.ac.kr</span>
-        </a>
-        <ul class="visible-links"><li class="masthead__menu-item">
-              <a href="/Curriculum%20Vitae/">Curriculum Vitae</a>
-            </li><li class="masthead__menu-item">
-              <a href="/publications/">Publications</a>
-            </li><li class="masthead__menu-item">
-              <a href="/categories/">Categories</a>
-            </li><li class="masthead__menu-item">
-              <a href="/tags/">Tags</a>
-            </li><li class="masthead__menu-item">
-              <a href="/posts/">Posts</a>
-            </li></ul>
-        
-        <button class="greedy-nav__toggle hidden" type="button">
-          <span class="visually-hidden">토글 메뉴</span>
-          <div class="navicon"></div>
-        </button>
-        <ul class="hidden-links hidden"></ul>
-      </nav>
+  <div class="menu" id="menu" hidden>
+    <div class="menu__inner">
+      <p class="menu__group">Writing</p>
+      <a href="/posts/">Posts</a>
+      <a href="/categories/">Categories</a>
+      <a href="/tags/">Tags</a>
+      <p class="menu__group">Elsewhere</p>
+      <a href="https://scholar.google.com/citations?user=P6qb8ycAAAAJ">Google Scholar</a>
+      <a href="https://github.com/hailsong">GitHub</a>
+      <a href="https://www.linkedin.com/in/hailsong">LinkedIn</a>
+      <a href="https://uvrlab.org/">UVR Lab</a>
+      <button type="button" class="menu__ride" data-ride>Ride across the field</button>
     </div>
   </div>
-</div>
 
-
-    <div class="initial-content">
-      
-
-
-
-<div id="main" role="main">
-  
-  <div class="sidebar sticky">
-  
-
-
-<div itemscope itemtype="https://schema.org/Person">
-
-  
-    <div class="author__avatar">
-      
-        <img src="/assets/images/avatar.png" alt="Hail Song" itemprop="image">
-      
-    </div>
-  
-
-  <div class="author__content">
-    
-      <h3 class="author__name" itemprop="name">Hail Song</h3>
-    
-    
-      <div class="author__bio" itemprop="description">
-        <p>Ph.D. Candidate at KAIST UVRlab, XR / Computer Vision / Computer Graphics Researcher</p>
-
+  <main>
+    <section class="hero" aria-labelledby="hero-name">
+      <div class="hero__text">
+        <h1 id="hero-name" class="hero__name"><span>Hail</span> <span>Song</span></h1>
+        <p class="hero__lede">I reconstruct 3D human avatars with neural rendering and build the real&#8209;time systems that bring them into XR. Ph.D. student at <a href="https://uvrlab.org/">KAIST UVR Lab</a>.</p>
+        <ul class="hero__links">
+          <li><a class="pill pill--solid" href="/Curriculum%20Vitae/">Curriculum Vitae</a></li>
+          <li><a class="pill" href="/publications/">Publications</a></li>
+          <li><a class="pill" href="mailto:hail96@kaist.ac.kr">hail96@kaist.ac.kr</a></li>
+        </ul>
       </div>
-    
-  </div>
+      <p class="hero__hint" aria-hidden="true">Click the field!</p>
+    </section>
 
-  <div class="author__urls-wrapper">
-    <button class="btn btn--inverse">팔로우</button>
-    <ul class="author__urls social-icons">
-      
-        <li itemprop="homeLocation" itemscope itemtype="https://schema.org/Place">
-          <i class="fas fa-fw fa-map-marker-alt" aria-hidden="true"></i> <span itemprop="name">Daejeon, Republic of Korea</span>
-        </li>
-      
-
-      
-        
-          
-        
-          
-            <li><a href="https://uvrlab.org/" rel="nofollow noopener noreferrer"><i class="fas fa-fw fa-link" aria-hidden="true"></i><span class="label">UVRlab</span></a></li>
-          
-        
-          
-        
-          
-        
-          
-            <li><a href="https://www.linkedin.com/in/hailsong" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-linkedin" aria-hidden="true"></i><span class="label">LinkedIn</span></a></li>
-          
-        
-          
-            <li><a href="https://github.com/hailsong" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-github" aria-hidden="true"></i><span class="label">GitHub</span></a></li>
-          
-        
-          
-            <li><a href="https://instagram.com/song.ha12" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-instagram" aria-hidden="true"></i><span class="label">Instagram</span></a></li>
-          
-        
-          
-            <li><a href="https://www.youtube.com/watch?v=hmRNMZlz974" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-youtube" aria-hidden="true"></i><span class="label">Youtube</span></a></li>
-          
-        
-      
-
-      
-
-      
-        <li>
-          <a href="mailto:hail96@kaist.ac.kr">
-            <meta itemprop="email" content="hail96@kaist.ac.kr" />
-            <i class="fas fa-fw fa-envelope-square" aria-hidden="true"></i><span class="label">이메일</span>
-          </a>
-        </li>
-      
-
-      
-
-      
-
-      
-
-      
-
-      
-
-      
-
-      
-
-      
-
-      
-
-      
-
-      
-
-      
-
-      
-
-      
-
-      
-
-      
-
-      
-
-      
-
-      
-
-      
-
-      
-
-      
-
-      <!--
-  <li>
-    <a href="http://link-to-whatever-social-network.com/user/" itemprop="sameAs" rel="nofollow noopener noreferrer">
-      <i class="fas fa-fw" aria-hidden="true"></i> Custom Social Profile Link
-    </a>
-  </li>
--->
-    </ul>
-  </div>
-</div>
-
-  
-  </div>
-
-
-
-  <article class="page" itemscope itemtype="https://schema.org/CreativeWork">
-    <meta itemprop="headline" content="👋 Home">
-    
-    
-    
-
-    <div class="page__inner-wrap">
-      
-        <header>
-          <h1 id="page-title" class="page__title" itemprop="headline">👋 Home
-</h1>
-          
-
-
-        </header>
-      
-
-      <section class="page__content" itemprop="text">
-        
-        <h2 id="-about-me">👤 About Me</h2>
-
-<p><strong>Nice to meet you!</strong> I’m Hail Song, a Ph.D. student at the <a href="https://uvrlab.org/">UVR Lab</a>, KAIST <a href="https://ct.kaist.ac.kr/">Graduate School of Culture Technology</a>, under the supervision of Prof. Woontack Woo (with a minor in the <a href="https://meta.kaist.ac.kr/">Graduate School of Metaverse</a>).</p>
-
-<p>My research lies at the intersection of neural rendering, 3D human avatar reconstruction, and immersive XR systems. I develop both reconstruction methods and real-time XR avatar systems for creating and deploying high-fidelity 3D avatars from accessible inputs such as single images, monocular videos, and sparse egocentric signals. My work spans single-image head avatar generation, full-body avatar reconstruction, and real-time 3D Gaussian avatar systems for immersive XR.</p>
-
-<p>Previously, I worked as a computer vision engineer at InBody, and I have hands-on experience in C++, Python, and building end-to-end AR/VR systems. I’m deeply interested in bridging cutting-edge research and real-world application, especially in the context of extended reality (XR).</p>
-
-<p>If you’re curious about my work or interested in collaboration, feel free to get in touch!</p>
-
-<video width="100%" autoplay="" loop="" muted="" playsinline="">
-  <source src="/assets/videos/vrga_hi.mp4" type="video/mp4" />
-</video>
-
-<p>My avatar rendered with <a href="https://vrgaussianavatar.github.io/">VRGaussianAvatar</a>, presented at IEEE VR 2026 (TVCG Journal Track).</p>
-
-<video width="100%" autoplay="" loop="" muted="" playsinline="">
-  <source src="/assets/videos/intro-video.mp4" type="video/mp4" />
-</video>
-
-<p>I find joy in bringing virtual humans to life through my research. Take a look at my virtual self in this video! The dancing sequence is an implementation of <a href="https://lingtengqiu.github.io/LHM/">LHM</a>, a fascinating recent paper, whereas the other parts are directly tied to my own research. For more details, please see my <a href="/publications/">publications</a>.</p>
-
-<hr />
-
-<h2 id="-contact">📍 Contact</h2>
-
-<p>✉️ <a href="mailto:hail96@kaist.ac.kr">hail96@kaist.ac.kr</a><br />
-🔗 <a href="https://www.linkedin.com/in/hailsong/">LinkedIn</a> ・ <a href="https://github.com/hailsong">GitHub</a></p>
-
-<hr />
-
-<h2 id="-quick-links">📌 Quick Links</h2>
-
-<ul>
-  <li>🧾 <a href="/Curriculum%20Vitae/">Curriculum Vitae</a></li>
-  <li>📚 <a href="/publications/">Publications</a></li>
-  <li>✍️ <a href="/posts/">Blog Posts</a></li>
-</ul>
-
-<hr />
-
-
-        
+    <div class="sheet">
+      <section class="block" id="about" aria-labelledby="about-h">
+        <h2 class="block__head" id="about-h" data-reveal="words">About</h2>
+        <div class="block__body">
+          <p class="big" data-reveal><strong>Nice to meet you!</strong> I'm Hail Song, a Ph.D. student at the <a href="https://uvrlab.org/">UVR Lab</a>, KAIST <a href="https://ct.kaist.ac.kr/">Graduate School of Culture Technology</a>, advised by Prof. Woontack Woo, with a minor in the <a href="https://meta.kaist.ac.kr/">Graduate School of Metaverse</a>.</p>
+          <p data-reveal>My research lies at the intersection of neural rendering, 3D human avatar reconstruction, and immersive XR systems. I develop both reconstruction methods and real-time XR avatar systems for creating and deploying high-fidelity 3D avatars from accessible inputs such as single images, monocular videos, and sparse egocentric signals.</p>
+          <p data-reveal>Previously, I worked as a computer vision engineer at InBody, and I have hands-on experience in C++, Python, and building end-to-end AR/VR systems. I'm deeply interested in bridging cutting-edge research and real-world application, especially in extended reality. If you're curious about my work or interested in collaboration, feel free to get in touch.</p>
+        </div>
       </section>
 
-      <footer class="page__meta">
-        
-        
+      <section class="block block--wide" aria-labelledby="self-h">
+        <h2 class="block__head" id="self-h" data-reveal="words">My virtual self</h2>
+        <div class="block__body media">
+          <figure class="clip" data-reveal="clip">
+            <video autoplay loop muted playsinline preload="metadata" src="/assets/videos/vrga_hi.mp4"></video>
+            <figcaption>My avatar rendered with <a href="https://vrgaussianavatar.github.io/">VRGaussianAvatar</a>, presented at IEEE VR 2026 (TVCG journal track).</figcaption>
+          </figure>
+          <figure class="clip" data-reveal="clip">
+            <video autoplay loop muted playsinline preload="metadata" src="/assets/videos/intro-video.mp4"></video>
+            <figcaption>I find joy in bringing virtual humans to life. The dancing sequence uses <a href="https://lingtengqiu.github.io/LHM/">LHM</a>; the other parts come from my own research.</figcaption>
+          </figure>
+        </div>
+      </section>
 
+      <section class="block" id="research" aria-labelledby="research-h">
+        <h2 class="block__head" id="research-h" data-reveal="words">Research</h2>
+        <div class="block__body themes">
+          <article class="theme" data-reveal>
+            <h3>Human avatars with neural rendering</h3>
+            <p>Scalable 3D avatar reconstruction from minimal, accessible inputs: single-image head avatars, full-body avatars from monocular RGB-D video, and sketch-driven 3D face modeling. The aim is avatar creation that works for everyday users, not just capture stages.</p>
+            <p class="cites">ISMAR 2023, CVPRW 2025</p>
+          </article>
+          <article class="theme" data-reveal>
+            <h3>Real-time avatar systems for XR</h3>
+            <p>The systems side of putting those avatars in a headset: real-time neural rendering, efficient stereo display, and expression and motion control from HMD sensors or sparse egocentric input. Recent work brings 3D Gaussian Splatting head and full-body avatars into live VR communication, and explores robust full-body motion under sparse tracking.</p>
+            <p class="cites">TVCG 2026, VRW 2026</p>
+          </article>
+        </div>
+      </section>
 
-        
+      <section class="block" id="publications" aria-labelledby="pubs-h">
+        <h2 class="block__head" id="pubs-h" data-reveal="words">Selected papers</h2>
+        <div class="block__body">
+          <ol class="pubs">
+            <li class="pub" data-reveal>
+              <p class="pub__venue">Accepted, to appear 2027</p>
+              <h3 class="pub__title">Full-body Pose Estimation from Sparse HMD Tracking for VR Avatars <span class="tentative">(tentative title)</span></h3>
+              <p class="pub__authors"><b>Hail Song</b>, et al.</p>
+            </li>
+            <li class="pub pub--img" data-reveal>
+              <img src="/assets/img/pub_2026_1.png" alt="" loading="lazy">
+              <div>
+                <p class="pub__venue">IEEE TVCG 2026 · IEEE VR 2026</p>
+                <h3 class="pub__title">VRGaussianAvatar: Integrating 3D Gaussian Avatars into VR</h3>
+                <p class="pub__authors"><b>Hail Song*</b>, Boram Yoon, Seokhwan Yang, Seoyoung Kang, Hyunwoo Kim, Hannes Metzmacher, Woontack Woo</p>
+                <p class="pub__links"><a href="https://vrgaussianavatar.github.io/">Project</a><a href="https://arxiv.org/abs/2602.01674">arXiv</a></p>
+              </div>
+            </li>
+            <li class="pub pub--img" data-reveal>
+              <img src="/assets/img/pub_2026_2.png" alt="" loading="lazy">
+              <div>
+                <p class="pub__venue">IEEE TVCG 2026 · IEEE VR 2026</p>
+                <h3 class="pub__title">OFERA: Blendshape-driven 3D Gaussian Control for Occluded Facial Expression to Realistic Avatars in VR</h3>
+                <p class="pub__authors">Seokhwan Yang, Boram Yoon, Seoyoung Kang, <b>Hail Song</b>, Woontack Woo</p>
+                <p class="pub__links"><a href="https://ysshwan147.github.io/projects/ofera/">Project</a><a href="https://arxiv.org/abs/2602.01748">arXiv</a></p>
+              </div>
+            </li>
+            <li class="pub pub--img" data-reveal>
+              <img src="/assets/img/pub_2026_3.png" alt="" loading="lazy">
+              <div>
+                <p class="pub__venue">IEEE TVCG 2026 · IEEE VR 2026</p>
+                <h3 class="pub__title">Streamlined Facial Data Collection based on Utterance and Emotional Data for Human-to-Avatar Reconstruction</h3>
+                <p class="pub__authors">Seoyoung Kang, Seokhwan Yang, <b>Hail Song</b>, Boram Yoon, Jaehoon Kim, Kangsoo Kim, Woontack Woo</p>
+                <p class="pub__links"><a href="https://arxiv.org/abs/2602.01729">arXiv</a></p>
+              </div>
+            </li>
+            <li class="pub pub--img" data-reveal>
+              <img src="/assets/img/pub_2026_4.png" alt="" loading="lazy">
+              <div>
+                <p class="pub__venue">IEEE TVCG 2026 · IEEE VR 2026</p>
+                <h3 class="pub__title">SceneLinker: Compositional 3D Scene Generation via Semantic Scene Graph from RGB Sequences</h3>
+                <p class="pub__authors">Seok-Young Kim, Donghyeon Kim, Woojin Cho, <b>Hail Song</b>, Seoyoung Kang, Woontack Woo</p>
+                <p class="pub__links"><a href="https://scenelinker2026.github.io/">Project</a><a href="https://arxiv.org/abs/2602.02974">arXiv</a></p>
+              </div>
+            </li>
+            <li class="pub" data-reveal>
+              <p class="pub__venue">IEEE ISMAR 2024</p>
+              <h3 class="pub__title">The Influence of Emotion-based Prioritized Facial Expressions on Social Presence in Avatar-mediated Remote Communication</h3>
+              <p class="pub__authors">Seoyoung Kang, <b>Hail Song</b>, Boram Yoon, Kangsoo Kim, Woontack Woo</p>
+            </li>
+            <li class="pub pub--img" data-reveal>
+              <img src="/assets/img/RC-SMPL-teasor.png" alt="" loading="lazy">
+              <div>
+                <p class="pub__venue">IEEE ISMAR 2023</p>
+                <h3 class="pub__title">RC-SMPL: Real-time Cumulative SMPL-based Avatar Body Generation</h3>
+                <p class="pub__authors"><b>Hail Song</b>, Boram Yoon, Woojin Cho, Woontack Woo</p>
+                <p class="pub__links"><a href="/assets/pdf/RC_SMPL_paper.pdf">Paper</a><a href="https://github.com/hailsong/RC-SMPL">Code</a><a href="https://youtu.be/OHjhBW775XE">Video</a></p>
+              </div>
+            </li>
+          </ol>
+          <p class="more" data-reveal><a class="pill" href="/publications/">All publications, workshops and demos</a></p>
+        </div>
+      </section>
 
+      <section class="block" id="path" aria-labelledby="path-h">
+        <h2 class="block__head" id="path-h" data-reveal="words">Path so far</h2>
+        <div class="block__body">
+          <ol class="trail">
+            <li data-reveal><time>2024 – 2028</time><div><h3>Ph.D., KAIST Graduate School of Culture Technology</h3><p>Minor in Graduate School of Metaverse. Advisor: Prof. Woontack Woo. Expected graduation Feb 2028.</p></div></li>
+            <li data-reveal><time>2024 – 2025</time><div><h3>Visiting Scholar, Carnegie Mellon University</h3><p>Sponsored by IITP.</p></div></li>
+            <li data-reveal><time>2023</time><div><h3>Visiting Scholar, Technical University of Munich</h3><p>TUM School of Computation, Information and Technology, CAMP.</p></div></li>
+            <li data-reveal><time>2022 – now</time><div><h3>Research Assistant, Untact Realistic OpenXR Platform</h3><p>National research project with KISTI, KAIST, KICT, and KIOM.</p></div></li>
+            <li data-reveal><time>2022 – 2024</time><div><h3>M.S., KAIST Graduate School of Culture Technology</h3><p>Thesis: Real-time Cumulative SMPL-based Avatar Body Generation System.</p></div></li>
+            <li data-reveal><time>2020 – 2022</time><div><h3>Computer Vision Researcher, InBody</h3><p>Full-time.</p></div></li>
+            <li data-reveal><time>2015 – 2021</time><div><h3>B.S., Mechanical Engineering, Yonsei University</h3><p>Department Honors. National Science &amp; Technology Scholarship.</p></div></li>
+          </ol>
+        </div>
+      </section>
 
-      </footer>
-
-      
-
-      
+      <section class="block" id="recognition" aria-labelledby="rec-h">
+        <h2 class="block__head" id="rec-h" data-reveal="words">Recognition</h2>
+        <div class="block__body two-col">
+          <ul class="plain" data-reveal>
+            <li><b>Best DC Paper Award</b>, IEEE VR 2024</li>
+            <li><b>Best Research Demo nominee</b>, IEEE VR 2026 Workshops</li>
+            <li><b>Outstanding Presented Paper</b>, KCC 2024</li>
+            <li><b>Certificate of Excellence</b>, KAIST Center for Excellence in Learning &amp; Teaching, 2026</li>
+          </ul>
+          <div data-reveal>
+            <h3 class="minor">Reviewing</h3>
+            <p>IEEE ISMAR 2024, 2025 · IEEE VR 2026 · PG 2026 · VRST 2026 · KCC 2024, 2025</p>
+            <h3 class="minor">Teaching</h3>
+            <p>TA for 3D Interaction Design (2026), Augmented Reality Project (2025), and Augmented Reality (2025) at KAIST.</p>
+          </div>
+        </div>
+      </section>
     </div>
 
-    <div id="disqus_thread"></div>
-    <script>
-        /**
-        *  RECOMMENDED CONFIGURATION VARIABLES: EDIT AND UNCOMMENT THE SECTION BELOW TO INSERT DYNAMIC VALUES FROM YOUR PLATFORM OR CMS.
-        *  LEARN WHY DEFINING THESE VARIABLES IS IMPORTANT: https://disqus.com/admin/universalcode/#configuration-variables    */
-        /*
-        var disqus_config = function () {
-        this.page.url = PAGE_URL;  // Replace PAGE_URL with your page's canonical URL variable
-        this.page.identifier = PAGE_IDENTIFIER; // Replace PAGE_IDENTIFIER with your page's unique identifier variable
-        };
-        */
-        (function() { // DON'T EDIT BELOW THIS LINE
-        var d = document, s = d.createElement('script');
-        s.src = 'https://hailsong-github-io.disqus.com/embed.js';
-        s.setAttribute('data-timestamp', +new Date());
-        (d.head || d.body).appendChild(s);
-        })();
-    </script>
-    <noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+    <footer class="contact" id="contact">
+      <div class="contact__inner" data-reveal>
+        <h2>Get in touch</h2>
+        <p><a class="contact__mail" href="mailto:hail96@kaist.ac.kr">hail96@kaist.ac.kr</a></p>
+        <p class="contact__links">
+          <a href="https://www.linkedin.com/in/hailsong">LinkedIn</a>
+          <a href="https://github.com/hailsong">GitHub</a>
+          <a href="https://scholar.google.com/citations?user=P6qb8ycAAAAJ">Google Scholar</a>
+          <a href="/Curriculum%20Vitae/">CV</a>
+        </p>
+      </div>
+      <p class="contact__foot">KAIST UVR Lab, Daejeon · <button type="button" class="linklike" data-ride>Send the rider again</button></p>
+    </footer>
+  </main>
 
-    
-
-  </article>
-
-  
-
-  
-</div>
-
-    </div>
-
-    <script data-ad-client="ca-pub-4455412024236606" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
-    <!-- <script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
-    <div align="center" style="margin: 1em 0;">
-    <ins class="adsbygoogle"
-         style="display:block; border-bottom: initial;"
-         data-ad-client="ca-pub-4455412024236606"
-         data-ad-format="auto"></ins>
-    </div> -->
-
-    <script>
-    (adsbygoogle = window.adsbygoogle || []).push({});
-    </script>
-
-    
-
-    <div id="footer" class="page__footer">
-      <footer>
-        <!-- start custom footer snippets -->
-
-<!-- end custom footer snippets -->
-        <div class="page__footer-follow">
-  <ul class="social-icons">
-    
-      <li><strong>팔로우:</strong></li>
-    
-
-    
-      
-        
-      
-        
-      
-        
-          <li><a href="https://www.linkedin.com/in/hailsong" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-linkedin" aria-hidden="true"></i> LinkedIn</a></li>
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-
-    
-      <li><a href="/feed.xml"><i class="fas fa-fw fa-rss-square" aria-hidden="true"></i> 피드</a></li>
-    
-  </ul>
-</div>
-
-<div class="page__footer-copyright">&copy; 2026 Hail Song. Powered by <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://mademistakes.com/work/minimal-mistakes-jekyll-theme/" rel="nofollow">Minimal Mistakes</a>.</div>
-
-      </footer>
-    </div>
-
-    
-  <script src="/assets/js/main.min.js"></script>
-
-
-
-
-
-
-<!-- Global site tag (gtag.js) - Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-LLKEW6ZWXP"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-LLKEW6ZWXP');
-</script>
-
-
-
-
-
-
-  </body>
+  <script src="/assets/js/landing.js" defer></script>
+</body>
 </html>
