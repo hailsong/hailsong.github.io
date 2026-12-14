@@ -1,22 +1,21 @@
-# main links
+# main links (always visible)
 main:
+  - title: "Home"
+    url: /
   - title: "Curriculum Vitae"
     url: /Curriculum Vitae/
   - title: "Publications"
     url: /publications/
+
+# tucked into the "More" menu
+more:
+  - title: "Posts"
+    url: /posts/
   - title: "Categories"
     url: /categories/
   - title: "Tags"
     url: /tags/
-  - title: "Posts"
-    url: /posts/
-  # - title: "Quick-Start Guide"
-  #  url: https://mmistakes.github.io/minimal-mistakes/docs/quick-start-guide/
-  # - title: "About"
-  #   url: https://mmistakes.github.io/minimal-mistakes/about/
-  # - title: "Sample Posts"
-  #   url: /year-archive/
-  # - title: "Sample Collections"
-  #   url: /collection-archive/
-  # - title: "Sitemap"
-  #   url: /sitemap/
+  - title: "Google Scholar"
+    url: https://scholar.google.com/citations?user=P6qb8ycAAAAJ
+  - title: "GitHub"
+    url: https://github.com/hailsong

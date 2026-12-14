@@ -18,7 +18,7 @@ minimal_mistakes_skin    : "mint" # "air", "aqua", "contrast", "dark", "dirt", "
 
 # Site Settings
 locale                   : "ko-KR"
-title                    : "Hail Song's Blog"
+title                    : "Hail Song"
 title_separator          : ""
 subtitle                 : "hail96@kaist.ac.kr"
 name                     : "Hail Song"
@@ -28,7 +28,7 @@ baseurl                  : # the subpath of your site, e.g. "/blog"
 repository               : "hailsong/hailsong.github.io"
 teaser                   : #"/assets/images/teaser.jpg"
 logo                     : # path of logo image to display in the masthead, e.g. "/assets/images/88x88.png"
-masthead_title           : "Hail Song's Blog"
+masthead_title           : "Hail Song"
 breadcrumbs            : true # true, false (default)
 words_per_minute         : 200
 comments: 

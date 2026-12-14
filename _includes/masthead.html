@@ -18,6 +18,16 @@
             </li>
           {%- endfor -%}
         </ul>
+        {% if site.data.navigation.more %}
+        <details class="more-menu">
+          <summary>More</summary>
+          <div class="more-menu__panel">
+            {%- for link in site.data.navigation.more -%}
+              <a href="{{ link.url | relative_url }}">{{ link.title }}</a>
+            {%- endfor -%}
+          </div>
+        </details>
+        {% endif %}
         {% if site.search == true %}
         <button class="search__toggle" type="button">
           <span class="visually-hidden">{{ site.data.ui-text[site.locale].search_label | default: "Toggle search" }}</span>

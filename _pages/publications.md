@@ -4,6 +4,14 @@ title: "Publications"
 ---
 
 
+# 2027
+
+## Full-body Pose Estimation from Sparse HMD Tracking for VR Avatars (tentative title)  
+**Hail Song**, et al.  
+Full paper, accepted (2027, to appear)
+
+----
+
 # 2026
 
 ## VRGaussianAvatar: Integrating 3D Gaussian Avatars into VR (TVCG 2026, IEEE VR 2026)  
@@ -38,7 +46,7 @@ Seok-Young Kim, Donghyeon Kim, Woojin Cho, **Hail Song**, Seoyoung Kang, Woontac
 
 ----
 
-## HMD-only Controllable 3D Gaussian Avatars in VR: Face and Full-body Demonstration (IEEE VRW 2026, Research Demo)  
+## HMD-only Controllable 3D Gaussian Avatars in VR: Face and Full-body Demonstration (IEEE VRW 2026, Research Demo, Best Research Demo Award Nominee)  
 Seokhwan Yang, **Hail Song**, Woontack Woo   
 
 ----
@@ -50,6 +58,11 @@ Seokhwan Yang, **Hail Song**, Woontack Woo
 ----
 
 # 2025
+
+## Fast Texture Transfer for XR Avatars via Barycentric UV Conversion (IEEE ISMAR Adjunct 2025)  
+**Hail Song**, Seokhwan Yang, Woontack Woo  
+
+----
 
 ## S3D: Sketch-Driven 3D Model Generation (CVPRW 2025, GMCV Workshop)  
 **Hail Song\***, Wonsik Shin\*, Naeun Lee, Soomin Chung, Nojun Kwak, Woontack Woo  
@@ -70,6 +83,11 @@ Seokhwan Yang, **Hail Song**, Woontack Woo
 ----
 
 # 2024
+
+## The Influence of Emotion-based Prioritized Facial Expressions on Social Presence in Avatar-mediated Remote Communication (IEEE ISMAR 2024)  
+Seoyoung Kang, **Hail Song**, Boram Yoon, Kangsoo Kim, Woontack Woo  
+
+----
 
 ## Toward Realistic 3D Avatar Generation with Dynamic 3D Gaussian Splatting for AR/VR Communication (IEEE VRW, Best DC Paper Awards)  
 **Hail Song**  
