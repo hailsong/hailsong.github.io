@@ -4,6 +4,7 @@
   Copyright 2013-2020 Michael Rose - mademistakes.com | @mmistakes
   Free for personal and commercial use under the MIT license
   https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
+  Field chrome (top bar, 3D meadow, paper sheet) shared with the landing page.
 -->
 <html lang="ko" class="no-js">
   <head>
@@ -111,9 +112,13 @@
 <meta name="theme-color" content="#1f4a37">
 <!-- end custom head snippets -->
 
+    <link rel="stylesheet" href="/assets/css/chrome.css">
+    <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+    <script type="module" src="/assets/js/hyrule-field.js"></script>
   </head>
 
-  <body class="layout--single">
+  <body class="field-inner layout--single">
+    <canvas id="field" aria-hidden="true"></canvas>
     <nav class="skip-links">
   <h2 class="screen-reader-text">Skip links</h2>
   <ul>
@@ -127,43 +132,33 @@
 <div class="notice--danger align-center" style="margin: 0;">You are using an <strong>outdated</strong> browser. Please <a href="https://browsehappy.com/">upgrade your browser</a> to improve your experience.</div>
 <![endif]-->
 
-    
+    <header class="topbar is-solid">
+  <a class="mark" href="/" aria-label="Hail Song, home">Hail Song</a>
+  <nav class="toplinks" aria-label="Primary">
+    <a href="/#research">Research</a>
+    <a href="/publications/">Publications</a>
+    <a href="/Curriculum%20Vitae/">CV</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  </nav>
+</header>
 
-<div class="masthead">
-  <div class="masthead__inner-wrap">
-    <div class="masthead__menu">
-      <nav id="site-nav" class="greedy-nav">
-        
-        <a class="site-title" href="/">
-          Hail Song
-          <span class="site-subtitle">hail96@kaist.ac.kr</span>
-        </a>
-        <ul class="visible-links"><li class="masthead__menu-item">
-              <a href="/">Home</a>
-            </li><li class="masthead__menu-item">
-              <a href="/Curriculum%20Vitae/">Curriculum Vitae</a>
-            </li><li class="masthead__menu-item">
-              <a href="/publications/">Publications</a>
-            </li></ul>
-        
-        <details class="more-menu">
-          <summary>More</summary>
-          <div class="more-menu__panel"><a href="/posts/">Posts</a><a href="/categories/">Categories</a><a href="/tags/">Tags</a><a href="https://scholar.google.com/citations?user=P6qb8ycAAAAJ">Google Scholar</a><a href="https://github.com/hailsong">GitHub</a></div>
-        </details>
-        
-        
-        <button class="greedy-nav__toggle hidden" type="button">
-          <span class="visually-hidden">토글 메뉴</span>
-          <div class="navicon"></div>
-        </button>
-        <ul class="hidden-links hidden"></ul>
-      </nav>
-    </div>
+<div class="menu" id="menu" hidden>
+  <div class="menu__inner">
+    <p class="menu__group">Writing</p>
+    <a href="/posts/">Posts</a>
+    <a href="/categories/">Categories</a>
+    <a href="/tags/">Tags</a>
+    <p class="menu__group">Elsewhere</p>
+    <a href="https://scholar.google.com/citations?user=P6qb8ycAAAAJ">Google Scholar</a>
+    <a href="https://github.com/hailsong">GitHub</a>
+    <a href="https://www.linkedin.com/in/hailsong">LinkedIn</a>
+    <a href="https://uvrlab.org/">UVR Lab</a>
+    <button type="button" class="menu__ride" data-ride>Ride across the field</button>
   </div>
 </div>
 
 
-    <div class="initial-content">
+    <div class="initial-content sheet">
       
 
 
@@ -726,22 +721,15 @@ Explanation: The square root of 8 is 2.82842..., and since the decimal part is t
     </div>
 
     <script data-ad-client="ca-pub-4455412024236606" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
-    <!-- <script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
-    <div align="center" style="margin: 1em 0;">
-    <ins class="adsbygoogle"
-         style="display:block; border-bottom: initial;"
-         data-ad-client="ca-pub-4455412024236606"
-         data-ad-format="auto"></ins>
-    </div> -->
-
     <script>
     (adsbygoogle = window.adsbygoogle || []).push({});
     </script>
 
     
 
-    <div id="footer" class="page__footer">
+    <div id="footer" class="page__footer field-footer">
       <footer>
+        <p class="field-footer__hello"><a href="mailto:hail96@kaist.ac.kr">hail96@kaist.ac.kr</a></p>
         <!-- start custom footer snippets -->
 
 <!-- end custom footer snippets -->
@@ -804,6 +792,6 @@ Explanation: The square root of 8 is 2.82842..., and since the decimal part is t
 
 
 
-
+    <script src="/assets/js/landing.js" defer></script>
   </body>
 </html>

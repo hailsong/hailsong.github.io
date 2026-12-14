@@ -407,7 +407,8 @@ let pollen;
 
 // ---------------------------------------------------------------- rider: free glTF models
 // Horse: "Horse.glb" from the three.js examples (ro.me project, by mirada).
-// Rider: Male_Adult_08 from Microsoft Rocketbox (MIT license), converted to glTF and re-posed in code to sit astride.
+// Rider: Male_Adult_08 from Microsoft Rocketbox (MIT license), retextured (jacket, lanyard, chinos, skin, hair),
+// given a white headset, converted to glTF and re-posed in code to sit astride.
 const riderObj = new THREE.Group();
 riderObj.visible = false;
 scene.add(riderObj);
@@ -453,13 +454,44 @@ function poseRider(rider) {
   rider.position.x -= hp.x; rider.position.y += 1.47 - hp.y; rider.position.z += -0.18 - hp.z;
 }
 
+let RoundedBoxGeometry;
+function addHMD(rider) {
+  // A white standalone headset (Quest-3-like silhouette), placed in the model's rest pose, then parented to the head bone.
+  const head = rider.getObjectByName('Bip01_Head');
+  if (!head) return;
+  rider.updateMatrixWorld(true);
+  const g = new THREE.Group();
+  const shell = new THREE.MeshStandardMaterial({ color: '#f4f4f2', roughness: 0.45, metalness: 0 });
+  const strapM = new THREE.MeshStandardMaterial({ color: '#e9e9e6', roughness: 0.7 });
+  const dark = new THREE.MeshStandardMaterial({ color: '#2b2d31', roughness: 0.35 });
+  const gasket = new THREE.MeshStandardMaterial({ color: '#3a3b3e', roughness: 0.9 });
+  const body = new THREE.Mesh(new RoundedBoxGeometry(0.19, 0.108, 0.088, 5, 0.04), shell);
+  body.position.set(0, 1.705, 0.168); g.add(body);
+  const face = new THREE.Mesh(new RoundedBoxGeometry(0.168, 0.088, 0.03, 3, 0.012), gasket);
+  face.position.set(0, 1.70, 0.118); g.add(face);
+  [-0.052, 0, 0.052].forEach(x => {
+    const pill = new THREE.Mesh(new THREE.CapsuleGeometry(0.0085, 0.026, 4, 10), dark);
+    pill.position.set(x, 1.705, 0.2125); pill.scale.z = 0.35; g.add(pill);
+  });
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.1, 0.011, 8, 48), strapM);
+  ring.rotation.x = Math.PI / 2 - 0.22; ring.scale.set(1, 1.22, 1.6);
+  ring.position.set(0, 1.70, 0.028); g.add(ring);
+  const top = new THREE.Mesh(new THREE.TorusGeometry(0.097, 0.009, 8, 32, Math.PI), strapM);
+  top.position.set(0, 1.715, 0.02); top.rotation.y = 0.0; g.add(top);
+  g.traverse(o => { if (o.isMesh) o.frustumCulled = false; });
+  rider.add(g);
+  head.attach(g);
+}
+
 async function loadRider() {
-  const [{ GLTFLoader }, { MeshoptDecoder }] = await Promise.all([
+  const [{ GLTFLoader }, { MeshoptDecoder }, rb] = await Promise.all([
     import('three/addons/loaders/GLTFLoader.js'),
     import('three/addons/libs/meshopt_decoder.module.js'),
+    import('three/addons/geometries/RoundedBoxGeometry.js'),
   ]);
+  RoundedBoxGeometry = rb.RoundedBoxGeometry;
   const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);
-  const [h, r] = await Promise.all([loader.loadAsync('/assets/models/horse.glb'), loader.loadAsync('/assets/models/person.glb')]);
+  const [h, r] = await Promise.all([loader.loadAsync('/assets/models/horse.glb'), loader.loadAsync('/assets/models/hail.glb')]);
   const mount = new THREE.Group(); // local frame: +z = forward, metres
   const horse = h.scene; horse.scale.setScalar(0.0095);
   horse.traverse(o => { if (o.isMesh) { o.frustumCulled = false; if (o.material) o.material.fog = true; } });
@@ -468,6 +500,7 @@ async function loadRider() {
   horseMixer.clipAction(h.animations[0]).play();
   const rider = r.scene;
   rider.traverse(o => { if (o.isMesh) o.frustumCulled = false; });
+  addHMD(rider);
   poseRider(rider);
   riderBody = new THREE.Group(); riderBody.add(rider); mount.add(riderBody);
   riderObj.add(mount);
@@ -769,7 +802,7 @@ if (window.__fieldManual) {
 } else {
   requestAnimationFrame(loop);
   // one orchestrated moment: a single ride shortly after the page settles
-  if (!reduceMotion && !sessionStorageGet('hail-rode')) {
+  if (!reduceMotion && !document.body.classList.contains('field-inner') && !sessionStorageGet('hail-rode')) {
     setTimeout(() => { if (window.scrollY < window.innerHeight * 0.5) { startRide(); sessionStorageSet('hail-rode', '1'); } }, 1800);
   }
 }
