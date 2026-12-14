@@ -163,9 +163,9 @@ main, .topbar, .menu { position: relative; z-index: 1; }
 .pubs { list-style: none; margin: 0; padding: 0; }
 .pub { padding: 22px 0; border-top: 1px solid var(--line); }
 .pub:first-child { border-top: 0; padding-top: 0; }
-.pub--img { display: grid; grid-template-columns: 168px 1fr; gap: 22px; align-items: start; }
-.pub--img img { width: 168px; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; background: #eef1ea; border: 1px solid var(--line); }
-@media (max-width: 560px) { .pub--img { grid-template-columns: 1fr; } .pub--img img { width: 100%; aspect-ratio: 16 / 9; } }
+.pub--img { display: grid; grid-template-columns: 1fr; gap: 16px; }
+/* teaser figures are wide (2:1 to 4:1): show them whole, full column width, never cropped */
+.pub--img img { width: 100%; height: auto; object-fit: contain; border-radius: 12px; background: #fff; border: 1px solid var(--line); }
 .pub__venue { margin: 0 0 6px; font-size: 14px; font-weight: 600; color: var(--gold-ink); }
 .pub__title { margin: 0 0 6px; font: 500 19px/1.35 var(--serif); color: var(--ink); }
 .pub__title .tentative { font-weight: 400; font-style: italic; color: var(--ink-soft); font-size: .85em; }
