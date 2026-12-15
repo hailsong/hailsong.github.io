@@ -771,10 +771,10 @@ function updateInk(dt) {
 // ---------------------------------------------------------------- playground (easter egg)
 // Click the castle: the camera flies to it, and each tower top links to something I've built.
 const SERVICES = [
-  { tip: 9, name: '단톡빌런', sub: 'Group-chat villain finder', desc: 'AI reads a KakaoTalk group chat and names its villain, with member profiles and relationship maps.', url: 'https://talkv.me/dantalk', img: '/assets/playground/dantalk.webp' },
-  { tip: 7, name: '썸빌런', sub: 'Is it mutual?', desc: 'AI reads a two-person chat for signs of mutual interest, then coaches the next move.', url: 'https://talkv.me/ssum', img: '/assets/playground/ssum.webp' },
-  { tip: 8, name: 'UVRoom', sub: 'Our lab pet widget', desc: 'A desktop widget where the UVR Lab raises pets together in a shared 3D meadow.', url: 'https://drive.google.com/drive/folders/1vwk6G5xHLMZsBGi1L9WjIAwUBEfe68Hm?hl=ko', video: '/assets/playground/uvroom.mp4', img: '/assets/playground/uvroom.webp' },
-  { tip: 6, name: '톡강호', sub: 'Talk 江湖 · beta', desc: 'A martial-arts duel fought in chat with words alone.', url: 'https://talkv.me/gangho/', img: '/assets/playground/gangho.webp' },
+  { tip: 9, name: 'Group Chat Villain', sub: 'talkv.me', desc: 'AI reads a KakaoTalk group chat and names its villain, with member profiles and relationship maps.', url: 'https://talkv.me/dantalk?lang=en', img: '/assets/playground/dantalk.webp' },
+  { tip: 7, name: 'Crush Villain', sub: 'talkv.me', desc: 'AI reads a two-person chat for signs of mutual interest, then coaches the next move.', url: 'https://talkv.me/ssum?lang=en', img: '/assets/playground/ssum.webp' },
+  { tip: 8, name: 'UVRoom', sub: 'UVR Lab', desc: 'A desktop widget where the UVR Lab raises pets together in a shared 3D meadow.', url: 'https://drive.google.com/drive/folders/1vwk6G5xHLMZsBGi1L9WjIAwUBEfe68Hm?hl=ko', video: '/assets/playground/uvroom.mp4', img: '/assets/playground/uvroom.webp' },
+  { tip: 6, name: 'Talk Gangho', sub: 'talkv.me · beta', desc: 'A martial-arts duel fought in chat with words alone.', url: 'https://talkv.me/gangho/', img: '/assets/playground/gangho.webp' },
   { tip: 1, name: 'Coming soon', sub: 'Next tower', desc: 'Something new is being built here.', soon: true },
 ];
 const pg = { active: false, t: 0, target: 0, from: null };
@@ -813,7 +813,7 @@ ui.className = 'pg'; ui.hidden = true;
 ui.innerHTML = `
   <div class="pg__panel">
     <h2 class="pg__title">Playground</h2>
-    <p class="pg__lede">Things I've built, one per tower. Hover to peek, click to open.</p>
+    <p class="pg__lede">Side projects, unrelated to my research.</p>
     <button type="button" class="pg__back">Back to the field</button>
   </div>
   <div class="pg__markers"></div>
@@ -822,7 +822,6 @@ ui.innerHTML = `
     <div class="pg__text"><p class="pg__name"></p><p class="pg__sub"></p><p class="pg__desc"></p><a class="pg__open" target="_blank" rel="noopener">Open</a></div>
   </div>`;
 document.body.appendChild(ui);
-if (matchMedia('(hover: none)').matches) ui.querySelector('.pg__lede').textContent = "Things I've built, one per tower. Tap a tower to peek.";
 const markerLayer = ui.querySelector('.pg__markers');
 const card = ui.querySelector('.pg__card');
 const media = ui.querySelector('.pg__media');
