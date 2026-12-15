@@ -799,8 +799,26 @@ function hitsCastle(x, y) {
 
 // a small "playground!" bubble beside the castle (sits under the page content, so it only shows over the open field)
 const bubble = document.createElement('div');
-bubble.className = 'pg-bubble'; bubble.textContent = 'playground!'; bubble.setAttribute('aria-hidden', 'true');
+bubble.className = 'pg-bubble'; bubble.textContent = 'Playground!'; bubble.setAttribute('aria-hidden', 'true');
 document.body.appendChild(bubble);
+// keep the bubble off any text: it only shows once nothing readable sits under it (e.g. after scrolling on mobile)
+const BUBBLE_TEXT = '.hero__name, .hero__lede, .hero__hint, .contact h2, .contact__mail, .contact__foot, .field-footer footer p, .field-footer .page__footer-copyright';
+const BUBBLE_BOXES = '.hero__links a, .contact__links a, .field-footer .social-icons a, .topbar, .sheet, .pg__panel';
+const _range = document.createRange();
+function bubbleClear(x, y) {
+  const w = bubble.offsetWidth || 90, h = bubble.offsetHeight || 22, pad = 10;
+  const l = x - pad, t = y - pad, r = x + w + pad, b = y + h + pad;
+  const hit = q => q.width > 0 && q.height > 0 && q.right > l && q.left < r && q.bottom > t && q.top < b;
+  for (const el of document.querySelectorAll(BUBBLE_BOXES)) if (hit(el.getBoundingClientRect())) return false;
+  // text blocks: test the actual line boxes, not the (often much wider) block
+  for (const el of document.querySelectorAll(BUBBLE_TEXT)) {
+    if (!hit(el.getBoundingClientRect())) continue;
+    if (getComputedStyle(el).opacity === '0') continue;
+    _range.selectNodeContents(el);
+    for (const q of _range.getClientRects()) if (hit(q)) return false;
+  }
+  return true;
+}
 function hitsBubble(x, y) {
   if (bubble.style.opacity === '0') return false;
   const r = bubble.getBoundingClientRect();
@@ -934,11 +952,17 @@ function updatePlayground(dt, time) {
 
   // speech bubble next to the spire
   const tips = castle.userData.tips;
-  const spire = tips[8].getWorldPosition(_v);
-  project(_v.add(new THREE.Vector3(6, 4, 0)), _scr);
-  const showBubble = !pg.active && pg.t < 0.02 && _scr.visible && _scr.x > 0 && _scr.x < innerWidth - 40 && _scr.y > 70 && _scr.y < innerHeight;
+  tips[8].getWorldPosition(_v);
+  project(_v, _scr);
+  const bw = bubble.offsetWidth || 90;
+  // beside the spire tip: right if it fits, otherwise left
+  let bx = Math.round(_scr.x + 12), by = Math.round(_scr.y - 4);
+  let side = 'r';
+  if (bx + bw > innerWidth - 6) { bx = Math.round(_scr.x - 12 - bw); side = 'l'; }
+  bubble.classList.toggle('is-left', side === 'l');
+  const showBubble = !pg.active && pg.t < 0.02 && _scr.visible && bx > 4 && bx + bw < innerWidth - 4 && by > 70 && by < innerHeight - 30 && bubbleClear(bx, by);
   bubble.style.opacity = showBubble ? '' : '0';
-  if (showBubble) bubble.style.transform = `translate(${Math.round(_scr.x)}px, ${Math.round(_scr.y + Math.sin(time * 1.6) * 3)}px)`;
+  if (showBubble) bubble.style.transform = `translate(${bx}px, ${Math.round(by + Math.sin(time * 1.6) * 3)}px)`;
 
   // markers on the tower tops
   if (!ui.hidden) {
