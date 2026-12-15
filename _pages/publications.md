@@ -15,7 +15,7 @@ Full paper, accepted (2027, to appear)
 # 2026
 
 ## VRGaussianAvatar: Integrating 3D Gaussian Avatars into VR (TVCG 2026, IEEE VR 2026)  
-**Hail Song\***, Boram Yoon, Seokhwan Yang, Seoyoung Kang, Hyunwoo Kim, Hannes Metzmacher, Woontack Woo  
+**Hail Song\***, Boram Yoon, Seokhwan Yang, Seoyoung Kang, Hyunjeong Kim, Henning Metzmacher, Woontack Woo  
 <center><img src="/assets/img/pub_2026_1.png" width="80%" height="80%"></center>  
 
 [Project](https://vrgaussianavatar.github.io/) / [Preprint](https://arxiv.org/abs/2602.01674)
@@ -31,7 +31,7 @@ Seokhwan Yang, Boram Yoon, Seoyoung Kang, **Hail Song**, Woontack Woo
 ----
 
 ## Streamlined Facial Data Collection based on Utterance and Emotional Data for Human-to-Avatar Reconstruction (TVCG 2026, IEEE VR 2026)  
-Seoyoung Kang, Seokhwan Yang, **Hail Song**, Boram Yoon, Jaehoon Kim, Kangsoo Kim, Woontack Woo  
+Seoyoung Kang, Seokhwan Yang, **Hail Song**, Boram Yoon, Jinwook Kim, Kangsoo Kim, Woontack Woo  
 <center><img src="/assets/img/pub_2026_3.png" width="80%" height="80%"></center>  
 
 [Preprint](https://arxiv.org/abs/2602.01729)
@@ -39,7 +39,7 @@ Seoyoung Kang, Seokhwan Yang, **Hail Song**, Boram Yoon, Jaehoon Kim, Kangsoo Ki
 ----
 
 ## SceneLinker: Compositional 3D Scene Generation via Semantic Scene Graph from RGB Sequences (TVCG 2026, IEEE VR 2026)  
-Seok-Young Kim, Donghyeon Kim, Woojin Cho, **Hail Song**, Seoyoung Kang, Woontack Woo  
+Seok-Young Kim, Dooyoung Kim, Woojin Cho, **Hail Song**, Suji Kang, Woontack Woo  
 <center><img src="/assets/img/pub_2026_4.png" width="80%" height="80%"></center>  
 
 [Project](https://scenelinker2026.github.io/) / [Preprint](https://arxiv.org/abs/2602.02974)
@@ -49,11 +49,15 @@ Seok-Young Kim, Donghyeon Kim, Woojin Cho, **Hail Song**, Seoyoung Kang, Woontac
 ## HMD-only Controllable 3D Gaussian Avatars in VR: Face and Full-body Demonstration (IEEE VRW 2026, Research Demo, Best Research Demo Award Nominee)  
 Seokhwan Yang, **Hail Song**, Woontack Woo   
 
+[Paper](https://doi.org/10.1109/VRW70859.2026.00396)
+
 ----
 
 ## VR Zen Garden: Designing a Virtual Environment for Stress Relief (IEEE VRW 2026, Research Demo)  
 **Hail Song**, Jinseok Hong, Seonji Kim, Kyung Taek Oh, Woontack Woo, Sungyoung Kim  
 <center><img src="/assets/img/pub_2026_6.png" width="80%" height="80%"></center>  
+
+[Paper](https://doi.org/10.1109/VRW70859.2026.00366)
 
 ----
 
@@ -61,6 +65,8 @@ Seokhwan Yang, **Hail Song**, Woontack Woo
 
 ## Fast Texture Transfer for XR Avatars via Barycentric UV Conversion (IEEE ISMAR Adjunct 2025)  
 **Hail Song**, Seokhwan Yang, Woontack Woo  
+
+[Paper](https://doi.org/10.1109/ISMAR-Adjunct68609.2025.00166)
 
 ----
 
@@ -86,6 +92,8 @@ Seokhwan Yang, **Hail Song**, Woontack Woo
 
 ## The Influence of Emotion-based Prioritized Facial Expressions on Social Presence in Avatar-mediated Remote Communication (IEEE ISMAR 2024)  
 Seoyoung Kang, **Hail Song**, Boram Yoon, Kangsoo Kim, Woontack Woo  
+
+[Paper](https://doi.org/10.1109/ISMAR62088.2024.00131)
 
 ----
 
@@ -127,7 +135,7 @@ Seoyoung Kang, **Hail Song**, Boram Yoon, Kangsoo Kim, Woontack Woo
 ## Effects of Different Facial Blendshape Combinations on Social Presence for Avatar-mediated Mixed Reality Remote Communication (IEEE ISMAR 2023 Poster)  
 Seoyoung Kang, **Hail Song**, Boram Yoon, Kangsoo Kim, Woontack Woo  
 
-[Paper](https://ieeexplore.ieee.org/abstract/document/10322178)
+[Paper](https://doi.org/10.1109/ISMAR-Adjunct60411.2023.00094)
 
 <details>
 <summary><strong>Abstract</strong></summary>
