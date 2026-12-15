@@ -11,6 +11,7 @@
   transition: opacity .4s;
   will-change: transform;
 }
+.pg-bubble.is-left { border-radius: 12px 12px 3px 12px; }
 .castle-hover body, .castle-hover main, .castle-hover .contact, .castle-hover .hero { cursor: pointer; }
 
 /* hide the page while the camera is at the castle */
