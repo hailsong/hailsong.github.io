@@ -173,6 +173,7 @@ function buildCastle() {
   const roof = new THREE.MeshLambertMaterial({ color: '#93a6aa', emissive: new THREE.Color('#7f9196'), emissiveIntensity: 0.35, fog: false });
   const goldM = new THREE.MeshLambertMaterial({ color: PALETTE.gold, emissive: new THREE.Color('#3a2a05'), fog: false });
 
+  const tips = [];
   const tower = (x, z, r, h, roofH, mat = stone) => {
     const t = new THREE.Mesh(new THREE.CylinderGeometry(r, r * 1.08, h, 14), mat);
     t.position.set(x, h / 2, z); g.add(t);
@@ -183,6 +184,7 @@ function buildCastle() {
     cone.position.set(x, h + roofH / 2 + h * 0.03, z); g.add(cone);
     const tip = new THREE.Mesh(new THREE.ConeGeometry(r * 0.12, roofH * 0.35, 6), goldM);
     tip.position.set(x, h + roofH + roofH * 0.15, z); g.add(tip);
+    tips.push(tip);
   };
   const wall = (x1, z1, x2, z2, h, th = 1.6) => {
     const len = Math.hypot(x2 - x1, z2 - z1);
@@ -236,6 +238,7 @@ function buildCastle() {
     flags.push(f);
   });
   g.userData.flags = flags;
+  g.userData.tips = tips;
   return g;
 }
 const castle = buildCastle();
@@ -676,7 +679,14 @@ function readScroll() {
   state.scroll = THREE.MathUtils.clamp(window.scrollY / max, 0, 1);
 }
 window.addEventListener('scroll', readScroll, { passive: true });
-window.addEventListener('pointermove', e => { state.px = (e.clientX / window.innerWidth) * 2 - 1; }, { passive: true });
+let castleHoverAt = 0;
+window.addEventListener('pointermove', e => {
+  state.px = (e.clientX / window.innerWidth) * 2 - 1;
+  if (e.pointerType !== 'mouse' || typeof pg === 'undefined' || pg.active) return;
+  const now = performance.now(); if (now - castleHoverAt < 80) return; castleHoverAt = now;
+  const over = !e.target.closest(NO_FIELD + ', ' + TEXTY) && (hitsCastle(e.clientX, e.clientY) || hitsBubble(e.clientX, e.clientY));
+  document.documentElement.classList.toggle('castle-hover', over);
+}, { passive: true });
 
 function resize() {
   // size the drawing buffer to the canvas's CSS box so projection matches what's on screen
@@ -720,7 +730,7 @@ function drawInk(alpha) {
   inkCtx.setLineDash([1, 10]); inkCtx.strokeStyle = `rgba(184,140,42,${alpha})`; inkCtx.lineWidth = 4.5; path(); inkCtx.stroke();
 }
 document.addEventListener('pointerdown', e => {
-  if (e.button !== 0 || e.target.closest(NO_FIELD) || e.target.closest(TEXTY)) return;
+  if (pg.active || e.button !== 0 || e.target.closest(NO_FIELD) || e.target.closest(TEXTY)) return;
   drag = { id: e.pointerId, pts: [[e.clientX, e.clientY]], len: 0 };
   if (e.pointerType === 'mouse') e.preventDefault(); // no text selection while drawing
 });
@@ -743,8 +753,9 @@ function endDrag(e) {
 document.addEventListener('pointerup', endDrag);
 document.addEventListener('pointercancel', e => { if (drag && e.pointerId === drag.id) { drag = null; inkFade = Math.min(inkFade, 1); } });
 document.addEventListener('click', e => {
-  if (suppressClick) return;
-  if (e.target.closest(NO_FIELD)) return;
+  if (suppressClick || pg.active) return;
+  if (e.target.closest(NO_FIELD + ', .pg')) return;
+  if (hitsCastle(e.clientX, e.clientY) || hitsBubble(e.clientX, e.clientY)) { openPlayground(); return; }
   const sel = window.getSelection && window.getSelection();
   if (sel && String(sel).length > 0) return;
   startRide();
@@ -754,6 +765,192 @@ function updateInk(dt) {
   if (drag || inkFade <= 0) return;
   inkFade = Math.max(0, inkFade - dt * 1.4);
   drawInk(inkFade);
+}
+
+
+// ---------------------------------------------------------------- playground (easter egg)
+// Click the castle: the camera flies to it, and each tower top links to something I've built.
+const SERVICES = [
+  { tip: 9, name: '단톡빌런', sub: 'Group-chat villain finder', desc: 'AI reads a KakaoTalk group chat and names its villain, with member profiles and relationship maps.', url: 'https://talkv.me/dantalk', img: '/assets/playground/dantalk.webp' },
+  { tip: 7, name: '썸빌런', sub: 'Is it mutual?', desc: 'AI reads a two-person chat for signs of mutual interest, then coaches the next move.', url: 'https://talkv.me/ssum', img: '/assets/playground/ssum.webp' },
+  { tip: 8, name: 'UVRoom', sub: 'Our lab pet widget', desc: 'A desktop widget where the UVR Lab raises pets together in a shared 3D meadow.', url: 'https://drive.google.com/drive/folders/1vwk6G5xHLMZsBGi1L9WjIAwUBEfe68Hm?hl=ko', video: '/assets/playground/uvroom.mp4', img: '/assets/playground/uvroom.webp' },
+  { tip: 6, name: '톡강호', sub: 'Talk 江湖 · beta', desc: 'A martial-arts duel fought in chat with words alone.', url: 'https://talkv.me/gangho/', img: '/assets/playground/gangho.webp' },
+  { tip: 1, name: 'Coming soon', sub: 'Next tower', desc: 'Something new is being built here.', soon: true },
+];
+const pg = { active: false, t: 0, target: 0, from: null };
+const _v = new THREE.Vector3(), _q0 = new THREE.Quaternion(), _q1 = new THREE.Quaternion(), _m = new THREE.Matrix4();
+const pgPose = { pos: new THREE.Vector3(), quat: new THREE.Quaternion() };
+
+function castleCenter(out) { return out.set(castle.position.x, castle.position.y + 26, castle.position.z); }
+function computePgPose() {
+  const c = castleCenter(new THREE.Vector3());
+  const dist = camera.aspect < 0.8 ? 150 : 98;
+  pgPose.pos.set(c.x - 8, c.y - 6, c.z + dist);
+  _m.lookAt(pgPose.pos, new THREE.Vector3(c.x, c.y + 6, c.z), new THREE.Vector3(0, 1, 0));
+  pgPose.quat.setFromRotationMatrix(_m);
+}
+
+function hitsCastle(x, y) {
+  const rect = canvas.getBoundingClientRect();
+  _ndc.set(((x - rect.left) / rect.width) * 2 - 1, -((y - rect.top) / rect.height) * 2 + 1);
+  _ray.setFromCamera(_ndc, camera);
+  return _ray.intersectObject(castle, true).length > 0;
+}
+
+// a small "playground!" bubble beside the castle (sits under the page content, so it only shows over the open field)
+const bubble = document.createElement('div');
+bubble.className = 'pg-bubble'; bubble.textContent = 'playground!'; bubble.setAttribute('aria-hidden', 'true');
+document.body.appendChild(bubble);
+function hitsBubble(x, y) {
+  if (bubble.style.opacity === '0') return false;
+  const r = bubble.getBoundingClientRect();
+  return x >= r.left - 6 && x <= r.right + 6 && y >= r.top - 6 && y <= r.bottom + 6;
+}
+
+// overlay UI
+const ui = document.createElement('div');
+ui.className = 'pg'; ui.hidden = true;
+ui.innerHTML = `
+  <div class="pg__panel">
+    <h2 class="pg__title">Playground</h2>
+    <p class="pg__lede">Things I've built, one per tower. Hover to peek, click to open.</p>
+    <button type="button" class="pg__back">Back to the field</button>
+  </div>
+  <div class="pg__markers"></div>
+  <div class="pg__card" hidden>
+    <div class="pg__media"></div>
+    <div class="pg__text"><p class="pg__name"></p><p class="pg__sub"></p><p class="pg__desc"></p><a class="pg__open" target="_blank" rel="noopener">Open</a></div>
+  </div>`;
+document.body.appendChild(ui);
+if (matchMedia('(hover: none)').matches) ui.querySelector('.pg__lede').textContent = "Things I've built, one per tower. Tap a tower to peek.";
+const markerLayer = ui.querySelector('.pg__markers');
+const card = ui.querySelector('.pg__card');
+const media = ui.querySelector('.pg__media');
+const markers = SERVICES.map((sv, i) => {
+  const el = document.createElement(sv.soon ? 'span' : 'a');
+  el.className = 'pg-marker' + (sv.soon ? ' is-soon' : '');
+  if (!sv.soon) { el.href = sv.url; el.target = '_blank'; el.rel = 'noopener'; }
+  else el.tabIndex = 0;
+  el.innerHTML = `<span class="pg-marker__dot"></span><span class="pg-marker__label">${sv.name}</span>`;
+  el.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') showCard(i); });
+  el.addEventListener('focus', () => showCard(i));
+  el.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') hideCard(i); });
+  el.addEventListener('blur', () => hideCard(i));
+  el.addEventListener('click', e => {
+    // touch: first tap previews, the card's Open link navigates
+    if (e.pointerType === 'touch' || (e.detail && matchMedia('(hover: none)').matches)) {
+      if (cardFor !== i || sv.soon) { e.preventDefault(); showCard(i); }
+    }
+    if (sv.soon) e.preventDefault();
+  });
+  markerLayer.appendChild(el);
+  return el;
+});
+let cardFor = -1, hideTimer = 0;
+function showCard(i) {
+  clearTimeout(hideTimer);
+  const sv = SERVICES[i];
+  if (cardFor !== i) {
+    cardFor = i;
+    media.innerHTML = sv.video
+      ? `<video src="${sv.video}" poster="${sv.img}" muted loop playsinline autoplay></video>`
+      : sv.img ? `<img src="${sv.img}" alt="">` : `<div class="pg__soon">Soon</div>`;
+    card.querySelector('.pg__name').textContent = sv.name;
+    card.querySelector('.pg__sub').textContent = sv.sub;
+    card.querySelector('.pg__desc').textContent = sv.desc;
+    const open = card.querySelector('.pg__open');
+    open.hidden = !!sv.soon; if (!sv.soon) open.href = sv.url;
+  }
+  card.hidden = false;
+  card.classList.toggle('is-soon', !!sv.soon);
+  requestAnimationFrame(() => card.classList.add('is-on'));
+  placeCard();
+}
+function hideCard(i) {
+  hideTimer = setTimeout(() => { if (cardFor === i && !card.matches(':hover')) { card.classList.remove('is-on'); } }, 120);
+}
+card.addEventListener('pointerleave', () => { if (cardFor >= 0) hideCard(cardFor); });
+card.addEventListener('click', e => { const sv = SERVICES[cardFor]; if (!sv || sv.soon || e.target.closest('.pg__open')) return; window.open(sv.url, '_blank', 'noopener'); });
+card.addEventListener('pointerenter', () => clearTimeout(hideTimer));
+function placeCard() {
+  if (cardFor < 0) return;
+  const m = markers[cardFor].getBoundingClientRect();
+  const W = Math.min(300, innerWidth - 24), H = card.offsetHeight || 260;
+  let x = m.left + m.width / 2 + 18, y = m.top - 10;
+  if (x + W > innerWidth - 12) x = m.left + m.width / 2 - 18 - W;
+  x = Math.max(12, Math.min(x, innerWidth - W - 12));
+  y = Math.max(76, Math.min(y, innerHeight - H - 12));
+  card.style.width = W + 'px';
+  card.style.transform = `translate(${x}px, ${y}px)`;
+}
+ui.querySelector('.pg__back').addEventListener('click', closePlayground);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && pg.active) closePlayground(); });
+document.addEventListener('pointerdown', e => {
+  if (pg.active && !e.target.closest('.pg-marker, .pg__card')) { card.classList.remove('is-on'); cardFor = -1; }
+});
+
+function openPlayground() {
+  if (pg.active) return;
+  computePgPose();
+  pg.from = { pos: camera.position.clone(), quat: camera.quaternion.clone() };
+  pg.active = true; pg.target = 1;
+  ride.active = false; riderObj.visible = false;
+  document.documentElement.classList.add('in-playground');
+  ui.hidden = false; requestAnimationFrame(() => ui.classList.add('is-on'));
+  setTimeout(() => ui.querySelector('.pg__back').focus({ preventScroll: true }), 50);
+}
+function closePlayground() {
+  if (!pg.active) return;
+  pg.active = false; pg.target = 0;
+  card.classList.remove('is-on'); cardFor = -1;
+  ui.classList.remove('is-on');
+  document.documentElement.classList.remove('in-playground');
+  setTimeout(() => { if (!pg.active) ui.hidden = true; }, 400);
+}
+window.hailPlayground = openPlayground;
+
+const _sp = new THREE.Vector3();
+function project(world, out) {
+  _sp.copy(world).project(camera);
+  const rect = canvas.getBoundingClientRect();
+  out.x = rect.left + (_sp.x * 0.5 + 0.5) * rect.width;
+  out.y = rect.top + (-_sp.y * 0.5 + 0.5) * rect.height;
+  out.visible = _sp.z < 1 && _sp.z > -1;
+  return out;
+}
+const _scr = { x: 0, y: 0, visible: false };
+function updatePlayground(dt, time) {
+  // camera blend between the scroll-driven view and the castle view
+  const speed = reduceMotion ? 6 : 1.1;
+  pg.t += (pg.target - pg.t) * (1 - Math.pow(0.02, dt * speed));
+  if (Math.abs(pg.target - pg.t) < 0.0005) pg.t = pg.target;
+  if (pg.t > 0) {
+    const k = pg.t * pg.t * (3 - 2 * pg.t);
+    computePgPose();
+    camera.position.lerp(pgPose.pos, k);
+    camera.quaternion.slerp(pgPose.quat, k);
+    camera.position.y += Math.sin(time * 0.6) * 0.3 * k;
+  }
+  camera.updateMatrixWorld();
+
+  // speech bubble next to the spire
+  const tips = castle.userData.tips;
+  const spire = tips[8].getWorldPosition(_v);
+  project(_v.add(new THREE.Vector3(6, 4, 0)), _scr);
+  const showBubble = !pg.active && pg.t < 0.02 && _scr.visible && _scr.x > 0 && _scr.x < innerWidth - 40 && _scr.y > 70 && _scr.y < innerHeight;
+  bubble.style.opacity = showBubble ? '' : '0';
+  if (showBubble) bubble.style.transform = `translate(${Math.round(_scr.x)}px, ${Math.round(_scr.y + Math.sin(time * 1.6) * 3)}px)`;
+
+  // markers on the tower tops
+  if (!ui.hidden) {
+    SERVICES.forEach((sv, i) => {
+      tips[sv.tip].getWorldPosition(_v); _v.y += 2.2;
+      project(_v, _scr);
+      markers[i].style.transform = `translate(${Math.round(_scr.x)}px, ${Math.round(_scr.y)}px)`;
+      markers[i].style.visibility = _scr.visible ? '' : 'hidden';
+    });
+    placeCard();
+  }
 }
 
 // ---------------------------------------------------------------- loop
@@ -776,6 +973,7 @@ function frame() {
   const yaw = -state.pxS * 0.025 + Math.sin(s * 2.2) * -0.04;
   camera.rotation.set(pitch, yaw, 0, 'YXZ');
 
+  updatePlayground(dt, time);
   grassUniforms.uTime.value = time;
   grassUniforms.uCam.value.copy(camera.position);
 
